@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prune — Le app di iOS, spiegate</title>
+<meta name="description" content="Prune spiega a cosa serve ogni app preinstallata su iPhone e dice quali puoi togliere senza rischi. Con filtro per rischio, ricerca e stima dello spazio liberato.">
+<meta name="theme-color" content="#0f1a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4l9 14M18 4L9 18"/><circle cx="4.5" cy="20" r="2"/><circle cx="19.5" cy="20" r="2"/></svg>
+      </span>
+      <span class="brand__name">Prune</span>
+    </a>
+    <p class="brand__tagline">Le app di iOS, una per una. E quelle che puoi togliere.</p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Il tuo iPhone ha 38 app di sistema.<br><span>Te ne servono meno.</span></h1>
+    <p class="hero__text">Scegli una scheda: cosa fa l'app, se si può eliminare, cosa perdi, cosa succede alle app collegate. In italiano, senza registrazione.</p>
+  </section>
+
+  <section class="stats" aria-label="Riepilogo">
+    <div class="stat">
+      <span class="stat__label">App sicure da togliere</span>
+      <strong class="stat__value" id="stat-safe">—</strong>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Spazio liberabile (stima)</span>
+      <strong class="stat__value" id="stat-space">—</strong>
+    </div>
+    <div class="stat">
+      <span class="stat__label">Le tue selezioni</span>
+      <strong class="stat__value" id="stat-selected">—</strong>
+    </div>
+    <button type="button" class="btn btn--ghost stat__reset" id="reset-selection" hidden>Annulla selezioni</button>
+  </section>
+
+  <section class="controls" aria-label="Filtri">
+    <div class="search">
+      <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="search" placeholder="Cerca un'app (es. Musica, Meteo…)" aria-label="Cerca un'app per nome" autocomplete="off">
+      <button type="button" class="search__clear" id="search-clear" aria-label="Cancella ricerca" hidden>&times;</button>
+    </div>
+
+    <div class="chips" id="risk-chips" role="group" aria-label="Filtra per rischio">
+      <button type="button" class="chip is-active" data-risk="tutti">Tutte</button>
+      <button type="button" class="chip chip--safe" data-risk="sicura">Sicura da togliere</button>
+      <button type="button" class="chip chip--check" data-risk="valutare">Da valutare</button>
+      <button type="button" class="chip chip--keep" data-risk="lasciala">Lasciala</button>
+    </div>
+
+    <div class="row">
+      <label class="select">
+        <span class="select__label">Categoria</span>
+        <select id="category">
+          <option value="tutte">Tutte le categorie</option>
+        </select>
+      </label>
+      <label class="select">
+        <span class="select__label">Ordina</span>
+        <select id="sort">
+          <option value="rischio">Per rischio</option>
+          <option value="nome">Per nome (A–Z)</option>
+          <option value="spazio">Per spazio (dal più grande)</option>
+        </select>
+      </label>
+      <button type="button" class="btn btn--primary" id="btn-prune">
+        <span aria-hidden="true">✂️</span> Cosa posso togliere
+      </button>
+    </div>
+  </section>
+
+  <p class="result-line">
+    <span id="result-count">0 app</span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span id="result-filter">nessun filtro</span>
+    <button type="button" class="linkbtn" id="clear-filters" hidden>Rimuovi filtri</button>
+  </p>
+
+  <section class="grid" id="grid" aria-live="polite" aria-label="Schede delle app"></section>
+
+  <p class="empty" id="empty" hidden>Nessuna app corrisponde alla ricerca. Prova un altro nome o togli i filtri.</p>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <h2 id="howto-title">Come si elimina un'app di sistema</h2>
+    <ol>
+      <li>Tieni premuta l'icona sulla schermata Home.</li>
+      <li>Tocca <strong>Rimuovi app</strong>, poi <strong>Elimina app</strong> e conferma.</li>
+      <li>Se non vedi “Elimina app”, quell'app non si può togliere: puoi solo toglierla dalla Home.</li>
+    </ol>
+    <p>Un'app eliminata si può scaricare di nuovo dall'App Store. I dati che hai caricato su iCloud non si cancellano.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p><strong>Prune</strong> — guida indipendente, non affiliata ad Apple. Le dimensioni sono stime indicative (iOS recente) e cambiano con modello e versione.</p>
+    <p class="footer__muted">Informazioni verificate sulle liste pubbliche di Apple. Prima di eliminare, controlla sempre la tua versione di iOS.</p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar" hidden>
+  <div class="cartbar__inner">
+    <div>
+      <span class="cartbar__label">Risparmio stimato</span>
+      <strong class="cartbar__value" id="cart-value">0 MB</strong>
+    </div>
+    <div class="cartbar__actions">
+      <button type="button" class="btn btn--ghost" id="review-selection">Rivedi</button>
+      <button type="button" class="btn btn--primary" id="clear-selection">Svuota</button>
+    </div>
+  </div>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet__body" id="sheet-body"></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
